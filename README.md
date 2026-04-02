@@ -1,3 +1,9 @@
+## Tecnologias utilizadas no projeto
+
+- NodeJS (https://nodejs.org/en/download);
+- Cypress 11.2.0 (comando para instalação no terminal: "npm install cypress@^11.2.0 --save-dev");
+- IDE de desenvolvimento (Sugestão) - VS Code (https://code.visualstudio.com/download).
+
 ## Abrindo o projeto (Baseado no uso do VS Code)
 
 1. Baixar o projeto
@@ -7,27 +13,71 @@
 5. Selecionar a pasta raiz do projeto
 6. Clicar em "OK"
 
-## Tecnologias utilizadas no projeto
-
-- NodeJS (https://nodejs.org/en/download);
-- Cypress 11.2.0 (comando para instalação no terminal: "npm install cypress@^11.2.0 -save-dev");
-- Cypress Real Events (comando para instalação no terminal: "npm install cypress-real-events");
-- Plugin para utilização do xpath (comando para instalação no terminal: "npm install --save-dev cypress-xpath");
-- IDE de desenvolvimento (Sugestão) - VS Code (https://code.visualstudio.com/download).
-
 ## Arquitetura:
 
+O projeto foi estruturado utilizando uma arquitetura em camadas, com foco em organização, reutilização e desacoplamento.
+
 A arquitetura padrão é composta por:
- 
-- `e2e`: Pacote que contém os arquivos de testes.
-    - **tests:** Pacote contendo os arquivos de testes, nele são chamadas as funções dos passos definidos no arquivo steps.js.
-- `support`: Pacote que contém os arquivos auxiliares e de suporte ao teste;
-    - **pages:** Pacote contendo arquivos com elementos e comandos de ação das respectivas páginas para auxílio dos testes.    
+
+- `cypress/e2e`: Contém os cenários de teste automatizados.
+  - **search.cy.js:** Contém os testes relacionados à funcionalidade de busca do blog.
+
+- `cypress/support`: Contém os arquivos auxiliares e de suporte à execução dos testes.
+  - **pages:** Contém os arquivos responsáveis pela organização da página testada:
+    - **locators.js:** Responsável por centralizar os elementos (seletores) utilizados nos testes.
+    - **steps.js:** Responsável por encapsular as ações e validações executadas na página.
+  - **commands.js:** Responsável por configurações globais e tratamento de exceções conhecidas da aplicação.
+  - **e2e.js:** Responsável por carregar configurações globais antes da execução dos testes.
+
+- `cypress.config.js`: Arquivo de configuração do Cypress, responsável por definir parâmetros como baseUrl, timeouts e padrão de localização dos testes.
+
+- `package.json`: Arquivo responsável por gerenciar as dependências do projeto e os comandos de execução.
+
+Essa arquitetura permite separação de responsabilidades, facilitando manutenção e escalabilidade dos testes automatizados.
+
+O projeto foi desenvolvido visando execução em linha de comando e integração com pipelines de CI/CD.
+
+## Cenários de Teste
+
+Foram automatizados os seguintes cenários utilizando a funcionalidade de busca do blog do Agi:
+
+---
+
+### Busca de artigos
+
+- URL: `https://blogdoagi.com.br/`
+- Funcionalidade: Pesquisa de artigos através da lupa no canto superior direito
+
+#### Cenários automatizados
+
+- Deve retornar resultados ao buscar um termo válido  
+- Deve retornar mensagem de erro ao buscar um termo inválido  
+
+#### Validações realizadas
+
+- Abertura do campo de busca ao clicar na lupa  
+- Inserção do termo de busca  
+- Redirecionamento para a página de resultados  
+- Presença de artigos no retorno para busca válida  
+- Exibição da mensagem:  
+  `Lamentamos, mas nada foi encontrado para sua pesquisa, tente novamente com outras palavras.`  
+  para busca sem resultados  
 
 ## Executando testes através do Cypress:
+
 Para rodar os testes, siga os seguintes passos:
+
 - Abra o terminal;
-- Digite o comando "npx cypress open";
-- Selecionar "E2E Testing";
-- Selecionar o navegador a ser utilizado no teste;
-- Selecionar o arquivo de teste desejado (exemplo: "login.cy.js") e aguardar a execução.
+- Execute o comando: `npx cypress open`;
+- Selecione a opção **E2E Testing**;
+- Escolha o navegador desejado;
+- Selecione o arquivo de teste (exemplo: `search.cy.js`) e aguarde a execução.
+
+## Padrão de escrita dos testes
+
+Os testes foram desenvolvidos seguindo um padrão de escrita descritivo e organizado, com o objetivo de facilitar a leitura e manutenção.
+
+- Os nomes dos testes descrevem claramente o comportamento esperado.
+- As ações e validações foram separadas em métodos específicos (steps), promovendo reutilização de código.
+- Os elementos da página foram centralizados em um arquivo de locators, facilitando a manutenção em caso de mudanças na interface.
+- A estrutura dos testes prioriza clareza e entendimento do fluxo executado.

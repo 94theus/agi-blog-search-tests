@@ -1,12 +1,9 @@
-Cypress.on('uncaught:exception', (err, runnable) => {
+Cypress.on('uncaught:exception', (err) => {
+  if (
+    err.message.includes('astra is not defined') ||
+    err.message.includes('jetpackCarouselStrings is not defined') ||
+    err.message.includes('$scope.imagesLoaded is not a function')
+  ) {
     return false
+  }
 })
-
-const gerarMassa = () => {
-    
-    const email = `${Math.random().toString(36).substring(2, 10)}@teste.com.br`;
-
-    return email;
-}
-
-export default gerarMassa

@@ -1,13 +1,13 @@
 {
-  "name": "serverest-cypress-web",
+  "name": "agi-blog-search-tests",
   "version": "1.0.0",
+  "description": "QA technical test automation for Agi Blog search feature using Cypress",
   "license": "ISC",
-  "main": "e2e.js",
-  "devDependencies": {
-    "cypress": "^11.2.0",
-    "cypress-xpath": "^2.0.1"
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run"
   },
-  "dependencies": {
-    "cypress-real-events": "^1.13.0"
+  "devDependencies": {
+    "cypress": "^11.2.0"
   }
 }
